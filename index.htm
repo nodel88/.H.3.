@@ -2,12 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#F5F5F7">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
   <title>HCI · 衣食住行乐游</title>
   <link rel="icon" href="https://hci.cn/favicon.gif" type="image/gif" />
   <link rel="apple-touch-icon" href="https://hci.cn/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -17,155 +21,121 @@
   </script>
   <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
   <script>LA.init({id:"L2zDbF9g1PXAIHWx",ck:"L2zDbF9g1PXAIHWx"})</script>
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 16px; }
 
-    :root{
-      --bg: #F5F5F7;
-      --ink: #1D1D1F;
-      --ink-2: rgba(29,29,31,.58);
-      --ink-3: rgba(29,29,31,.38);
-      --gold: #B79A6B;
-      --red: #FF2D55;
-      --blue: #3A8FDF;
-      --violet: #7A6FE0;
-      --ease: cubic-bezier(.16,1,.3,1);
-      --ease-soft: cubic-bezier(.4,0,.2,1);
+    :root {
+      --page-bg: linear-gradient(180deg, #f0f0f2 0%, #e9e9ec 100%);
+
+      /* 深灰整体提浅约一半 */
+      --ink-strong: #5c5c60;
+      --ink: #68686c;
+      --ink-soft: #747478;
+      --muted: #8a8a8f;
+      --dim: #9e9ea3;
+      --faint: #b2b2b7;
+
+      --line: #dedee2;
+      --card-bg: #f6f6f8;
+      --card-border: #dedee2;
+      --card-shadow: 0 2px 8px rgba(0,0,0,.025);
+      --card-shadow-hover: 0 16px 34px rgba(0,0,0,.06);
+
+      /* 2027：灰阶渐变 */
+      --year-grad: linear-gradient(180deg,
+        #8a8a8f 0%,
+        #a2a2a7 45%,
+        #c2c2c6 100%);
+
+      /* 新年快乐：另一种灰 */
+      --title-gray: #77777c;
+
+      /* 英文：更浅灰 */
+      --title-en-gray: #adadb2;
     }
 
-    html{
-      font-size: 16px;
-      -webkit-text-size-adjust: 100%;
-      scroll-behavior: smooth;
-    }
-
-    body{
+    body {
+      background: var(--page-bg);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-                   "Helvetica Neue", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-      background: var(--bg);
+                   "Helvetica Neue", "Montserrat", "PingFang SC", "Noto Sans SC", sans-serif;
       color: var(--ink);
-      min-height: 100vh;
-      min-height: 100dvh;
       overflow-x: hidden;
+      width: 100%;
+      min-height: 100vh;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      position: relative;
+      -webkit-text-size-adjust: 100%;
     }
 
-    ::selection{ background: rgba(255,45,85,.18); }
+    a { color: var(--muted); text-decoration: none; transition: color .3s ease; }
+    a:link, a:visited, a:active { color: var(--muted); text-decoration: none; }
+    a:hover { color: var(--ink); text-decoration: none; }
 
-    /* ============ 干净通透的浅色光感 ============ */
-    .ambient{
+    #bg-canvas {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100%;
       z-index: 0;
+      display: block;
+      opacity: 0;
+      transition: opacity .6s ease;
       pointer-events: none;
-      background:
-        radial-gradient(70% 48% at 50% -8%, rgba(130,165,255,.13), transparent 70%),
-        radial-gradient(62% 44% at 50% 108%, rgba(255,205,155,.13), transparent 70%),
-        radial-gradient(42% 36% at 90% 42%, rgba(195,165,255,.07), transparent 70%);
-      transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 6px), 0);
-      transition: transform 1.2s var(--ease);
     }
+    #bg-canvas.is-on { opacity: 1; }
 
-    /* ============ 页面结构 ============ */
-    .page{
+    .container {
       position: relative;
-      z-index: 3;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding:
-        max(20px, env(safe-area-inset-top))
-        max(18px, env(safe-area-inset-right))
-        max(20px, env(safe-area-inset-bottom))
-        max(18px, env(safe-area-inset-left));
+      z-index: 10;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 2rem) 2rem;
     }
 
-    .topbar{
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 clamp(2px, 1vw, 12px);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      animation: fadeUp 1s var(--ease) both;
-      animation-delay: .08s;
-    }
-
-    .brand{ color: rgba(29,29,31,.62); }
-    .edition{ color: rgba(29,29,31,.32); }
-
-    .stage{
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(26px, 3.6vw, 46px);
+    /* ===== HERO：HCI 与三排文字之间间距加大 ===== */
+    .hero {
       text-align: center;
-      padding: clamp(18px, 4vh, 44px) 0;
-    }
-
-    /* ============ HCI 标志：圆润饱满粗体 + 蓝紫渐变 ============ */
-    .logo{
+      margin-bottom: clamp(3rem, 7vw, 6rem);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      animation: fadeUp 1s var(--ease) both, logoFloat 6s var(--ease-soft) infinite;
-      animation-delay: .14s, .9s;
+      gap: clamp(40px, 6vw, 84px);
     }
 
-    .logo-text{
-	display: block;
-	font-family: Georgia, "Times New Roman", Times, serif;
-	font-size: clamp(4.2rem, 8.8vw, 7rem);
-	font-weight: 900;
-	letter-spacing: .01em;
-	line-height: 0.88;
-	text-transform: uppercase;
-	background: linear-gradient(135deg,
-        #2F7FE0 0%,
-        #5F76E6 38%,
-        #8A6AE6 68%,
-        #C06AD0 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-	filter: drop-shadow(0 12px 26px rgba(90,110,180,.20));
-	user-select: none;
+    .main-logo {
+      font-size: clamp(1.4rem, 4.2vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: .12em;
+      color: var(--ink-strong);
+      line-height: 1;
+      margin: 0;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255,255,255,.55);
     }
 
-    @keyframes logoFloat{
-      0%,100%{ transform: translateY(0); }
-      50%    { transform: translateY(-4px); }
-    }
-
-    /* ============ 新年主视觉 ============ */
-    .hero{
-      display: flex;
+    /* 三排文字收紧为一个整体 */
+    .hero-text {
+       display: flex;
       flex-direction: column;
       align-items: center;
       gap: clamp(4px, .8vw, 10px);
     }
 
     .year{
-      position: relative;
-      display: inline-block;
-      font-family: "Didot", "Bodoni 72", "Playfair Display", "Baskerville", "Georgia", serif;
-      font-size: clamp(4.8rem, 18vw, 12.5rem);
-      font-weight: 700;
-      letter-spacing: .06em;
-      line-height: .82;
-      color: transparent;
-      -webkit-text-stroke: clamp(1.2px, .22vw, 2.4px) var(--gold);
-      font-variant-numeric: lining-nums;
-      animation: fadeUp 1.15s var(--ease) both;
+	position: relative;
+	display: inline-block;
+	font-family: "Didot", "Bodoni 72", "Playfair Display", "Baskerville", "Georgia", serif;
+	font-size: clamp(4.8rem, 3vw, 11.5rem);
+	font-weight: 888;
+	letter-spacing: 0.06em;
+	line-height: 0.98;
+	font-variant-numeric: lining-nums;
+	animation: fadeUp 1.15s var(--ease) both;
       animation-delay: .2s;
+	color: var(--title-gray);
     }
 
     .year::before{
@@ -180,366 +150,613 @@
       pointer-events: none;
     }
 
-    .title{
-      font-size: clamp(2.7rem, 7.4vw, 5.4rem);
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-indent: .1em;
-      line-height: 1.06;
-      color: var(--red);
-      animation: fadeUp 1.15s var(--ease) both;
-      animation-delay: .3s;
+    .title-cn {
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+      font-size: clamp(2.2rem, 7vw, 4.8rem);
+      font-weight: 900;
+      letter-spacing: .16em;
+      text-indent: .16em;
+      color: var(--title-gray);
+      text-shadow: 0 1px 0 rgba(255,255,255,.55);
+      line-height: 1.02;
+      margin: 0;
+      cursor: pointer;
+      transition: transform .4s ease, color .4s ease;
+    }
+    .title-cn:hover {
+      transform: scale(1.02);
+      color: #6e6e73;
     }
 
-    .subtitle{
-      font-size: clamp(.62rem, 1.1vw, .78rem);
+    .title-en {
+      font-size: clamp(.68rem, 1.5vw, .86rem);
       font-weight: 600;
-      letter-spacing: .52em;
-      text-indent: .52em;
+      letter-spacing: .55em;
+      text-indent: .55em;
+      color: var(--title-en-gray);
       text-transform: uppercase;
-      color: var(--ink-3);
-      animation: fadeUp 1.1s var(--ease) both;
-      animation-delay: .4s;
+      margin: 0;
+      line-height: 1.5;
     }
 
-    /* ============ 分隔线 ============ */
-    .rule{
-      width: min(820px, 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      animation: fadeUp .9s var(--ease) both;
-      animation-delay: .46s;
-    }
-
-    .rule::before,
-    .rule::after{
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(29,29,31,.12), transparent);
-    }
-
-    .rule span{
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--gold);
-      opacity: .55;
-      box-shadow: 0 0 14px rgba(183,154,107,.35);
-    }
-
-    /* ============ 衣食住行乐游：圆形背景放大 50% ============ */
-    .grid{
+    /* ===== 衣食住行乐游 ===== */
+    .category-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: clamp(14px, 2vw, 26px);
-      width: min(880px, 100%);
-      margin: 0 auto;
+      gap: clamp(.8rem, 1.6vw, 1.2rem);
+      width: min(1120px, 100%);
+      margin: 0 auto clamp(3rem, 6vw, 5rem);
     }
 
-    .item{
+    .category-item {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 1.9rem .7rem 1.6rem;
+      text-align: center;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: clamp(6px, .8vw, 10px);
-      min-width: 0;
-      animation: fadeUp .95s var(--ease) both;
-      animation-delay: calc(.52s + var(--i) * .06s);
-    }
-
-    .glass{
-      position: relative;
-      width: clamp(36px, 4.4vw, 51px);
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(150deg,
-        rgba(255,255,255,.98) 0%,
-        rgba(255,255,255,.72) 52%,
-        rgba(255,255,255,.86) 100%);
-      border: 1px solid rgba(255,255,255,1);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,1),
-        inset 0 -2px 5px rgba(120,140,190,.08),
-        0 9px 18px -9px rgba(48,68,128,.26),
-        0 1px 2px rgba(48,68,128,.04);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-              backdrop-filter: blur(16px) saturate(180%);
+      gap: .7rem;
+      box-shadow: var(--card-shadow);
       transition:
-        transform .5s var(--ease),
-        box-shadow .5s var(--ease),
-        border-color .5s var(--ease);
-      overflow: hidden;
+        transform .45s cubic-bezier(.22,1,.36,1),
+        box-shadow .45s cubic-bezier(.22,1,.36,1),
+        border-color .45s ease;
     }
 
-    .glass::before{
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(circle at 32% 20%, rgba(255,255,255,.9), transparent 52%);
-      pointer-events: none;
-    }
-
-    .glass i{
-      position: relative;
-      z-index: 1;
-      font-size: clamp(1.05rem, 1.55vw, 1.38rem);
+    .category-item i {
+      font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+      color: var(--ink-soft);
       line-height: 1;
-      color: var(--c);
-      filter: drop-shadow(0 2px 5px var(--cs));
-      transition: transform .5s var(--ease), filter .5s var(--ease);
+      transition: transform .45s cubic-bezier(.22,1,.36,1), color .3s ease;
     }
 
-    .item:hover .glass{
-      transform: translateY(-4px) scale(1.06);
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,1),
-        0 16px 28px -12px rgba(48,68,128,.36),
-        0 0 0 1px rgba(255,255,255,.7);
+    .category-item .zh {
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+      font-size: clamp(.98rem, 1.6vw, 1.16rem);
+      font-weight: 700;
+      letter-spacing: .16em;
+      color: var(--ink);
+      line-height: 1.5;
     }
 
-    .item:hover .glass i{
-      transform: scale(1.05);
-      filter: drop-shadow(0 3px 8px var(--cs)) brightness(.96);
-    }
-
-    /* 中文缩小一点 */
-    .zh{
-      font-size: clamp(.82rem, 1.15vw, .96rem);
+    .category-item .en {
+      font-size: clamp(.52rem, .9vw, .64rem);
       font-weight: 600;
-      letter-spacing: .14em;
-      text-indent: .14em;
+      letter-spacing: .16em;
+      color: var(--dim);
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    .category-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .category-item:hover i {
+      transform: scale(1.08);
       color: var(--ink);
     }
 
-    .en{
-      font-size: clamp(.5rem, .8vw, .62rem);
-      font-weight: 600;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: rgba(29,29,31,.38);
-      overflow-wrap: anywhere;
-    }
-
-    /* ============ 通知：无背景 ============ */
-    .notice{
+    /* ===== 通知 + 邮箱 ===== */
+    .below-icons {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      animation: fadeUp .95s var(--ease) both;
-      animation-delay: .86s;
+      gap: clamp(16px, 2.4vw, 26px);
+      margin: 0 auto clamp(2.4rem, 4vw, 4rem);
     }
 
-    .notice-cn{
-      font-size: clamp(.84rem, 1.15vw, .98rem);
+    .notice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-align: center;
+    }
+    .notice-cn {
+      font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+      font-size: clamp(.86rem, 1.4vw, 1rem);
       font-weight: 600;
       letter-spacing: .1em;
-      color: rgba(29,29,31,.74);
+      color: var(--ink-soft);
+      line-height: 1.8;
+    }
+    .notice-en {
+      font-size: clamp(.6rem, 1.1vw, .74rem);
+      font-weight: 400;
+      letter-spacing: .12em;
+      color: var(--faint);
+      line-height: 1.8;
     }
 
-    .notice-en{
-      font-size: clamp(.58rem, .82vw, .7rem);
-      font-weight: 500;
-      letter-spacing: .1em;
-      color: rgba(29,29,31,.36);
-    }
-
-    /* ============ 邮箱：无背景、无横线 ============ */
-    .mail{
+    .mail {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      color: rgba(29,29,31,.62);
-      text-decoration: none;
-      font-size: clamp(.74rem, .96vw, .86rem);
+      gap: 9px;
+      color: var(--muted);
+      font-size: clamp(.74rem, 1.2vw, .88rem);
       font-weight: 500;
-      letter-spacing: .05em;
-      padding: 4px 0;
-      transition: color .35s ease;
-      animation: fadeUp .95s var(--ease) both;
-      animation-delay: .94s;
+      letter-spacing: .06em;
+      line-height: 1.8;
+      transition: color .3s ease;
     }
-
-    .mail i{
+    .mail i {
+      color: var(--ink-soft);
       font-size: .95em;
-      color: #0A84FF;
-      flex: none;
+    }
+    .mail:hover { color: var(--ink); }
+
+    /* ===== 底部粒子开关 ===== */
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto clamp(1.2rem, 2.4vw, 2rem);
     }
 
-    .mail:hover{ color: var(--ink); }
+    .particle-toggle {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card-bg);
+      color: var(--faint);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color .3s ease, border-color .3s ease, transform .45s cubic-bezier(.2,.9,.3,1.3);
+    }
+    .particle-toggle svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      transition: transform .5s cubic-bezier(.2,.9,.3,1.3);
+    }
+    .particle-toggle:hover {
+      color: var(--muted);
+      border-color: var(--dim);
+    }
+    .particle-toggle.is-on {
+      color: var(--ink);
+      border-color: var(--dim);
+      background: rgba(0,0,0,.02);
+    }
+    .particle-toggle.is-on svg {
+      transform: rotate(30deg) scale(1.08);
+    }
 
-    /* ============ 底部版权 ============ */
-    .footer{
+    /* ===== Footer ===== */
+    .footer {
       text-align: center;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .2em;
-      color: rgba(29,29,31,.28);
-      padding-top: 8px;
-      animation: fadeUp .9s var(--ease) both;
-      animation-delay: 1.02s;
+      padding: clamp(1.4rem, 2.6vw, 2.2rem) 0 clamp(.6rem, 1.2vw, 1rem);
+      margin-top: clamp(.6rem, 1.4vw, 1.2rem);
+      color: var(--faint);
+      font-weight: 400;
+      letter-spacing: .08em;
+      border-top: 1px solid var(--line);
+      font-size: clamp(.68rem, 1.2vw, .8rem);
+      line-height: 1.9;
     }
 
-    /* ============ 入场 ============ */
-    @keyframes fadeUp{
-      from{ opacity: 0; transform: translateY(16px); }
-      to  { opacity: 1; transform: translateY(0); }
+    .social-icons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: .7rem 1.1rem;
+      margin-bottom: clamp(1rem, 2vw, 1.8rem);
+    }
+    .social-icons i {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--faint);
+      transition: color .3s ease, transform .3s ease;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .social-icons i:hover {
+      color: var(--muted);
+      transform: translateY(-2px);
     }
 
-    /* ============ 响应式 ============ */
-    @media (max-width: 860px){
-      .grid{
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px 12px;
-        width: min(520px, 100%);
+    @media (max-width: 1024px) {
+      .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(720px, 100%); }
+    }
+
+    @media (max-width: 720px) {
+      .container { padding-top: 2.2rem; }
+      .particle-toggle { width: 30px; height: 30px; }
+      .particle-toggle svg { width: 14px; height: 14px; }
+      .hero { gap: clamp(32px, 7vw, 56px); }
+    }
+
+    @media (max-width: 520px) {
+      .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .8rem;
+        width: 100%;
       }
-      .stage{ gap: 30px; }
-      .year{ font-size: clamp(4.2rem, 20vw, 7rem); }
-      .title{ font-size: clamp(2.4rem, 12vw, 3.8rem); }
-      .glass{ width: clamp(42px, 12vw, 54px); }
-      .glass i{ font-size: clamp(1.1rem, 4.4vw, 1.32rem); }
-      .logo-text{ font-size: clamp(4rem, 17vw, 5.8rem); }
-      .zh{ font-size: .82rem; }
-    }
-
-    @media (max-width: 360px){
-      .topbar{
-        font-size: 9px;
-        letter-spacing: .22em;
+      .category-item {
+        padding: 1.5rem .5rem 1.3rem;
+        border-radius: 18px;
       }
-      .grid{ gap: 16px 8px; }
-      .zh{ font-size: .8rem; }
-      .en{ font-size: .46rem; }
-      .glass{ width: clamp(39px, 11.25vw, 48px); }
-      .glass i{ font-size: 1.06rem; }
-      .year{ font-size: clamp(3.8rem, 20vw, 5rem); }
-      .logo-text{ font-size: clamp(3.6rem, 16vw, 4.6rem); }
+      .main-logo { letter-spacing: .1em; }
+      .title-cn { letter-spacing: .12em; text-indent: .12em; }
+      .title-en { letter-spacing: .38em; text-indent: .38em; }
+      .social-icons { gap: .6rem .8rem; }
     }
 
-    @media (prefers-reduced-motion: reduce){
+    @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
-      *::after{
+      *::after {
         animation-duration: .001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: .001ms !important;
       }
     }
+  .logo-container {      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      gap: clamp(1.2rem, 2.5vw, 2rem);
+}
+.logo-img {      height: clamp(100px, 16vw, 160px);
+      width: auto;
+      filter: drop-shadow(0 0 35px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.5));
+      animation: logoSoftGlow 4s ease-in-out infinite;
+}
   </style>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
+  <canvas id="bg-canvas"></canvas>
 
-  <div class="page">
-    <header class="topbar">
-      <span class="brand">HCI.CN</span>
-      <span class="edition">SYSTEM 2027</span>
-    </header>
+  <div class="container">
 
-    <main class="stage">
+    <div class="hero">
+      <h1 class="main-logo"><a href="https://hci.cn"><img src="https://hci.cn/hci-logo.svg" alt="HCI Logo" border="0" class="logo-img"></a></h1>
 
-      <!-- HCI 标志：圆润饱满粗体，蓝紫渐变，无小圆点 -->
-      <div class="logo" aria-label="HCI">
-        <span class="logo-text">HCI</span>
-      </div>
-
-      <!-- 新年主视觉 -->
-      <section class="hero">
+      <!-- 三排文字收紧为一个整体，不同灰阶 -->
+      <div class="hero-text">
         <div class="year" aria-label="2027">2027</div>
-        <h1 class="title">新年快乐</h1>
-        <p class="subtitle">HAPPY NEW YEAR</p>
-      </section>
-
-      <div class="rule" aria-hidden="true">
-        <span></span>
+        <h2 class="title-cn" id="titleCn">新年快乐</h2>
+        <div class="title-en">HAPPY NEW YEAR</div>
       </div>
+    </div>
 
-      <!-- 衣食住行乐游 -->
-      <section class="grid" aria-label="衣食住行乐游">
-        <!-- 衣 -->
-        <div class="item" style="--i:0; --c:#3A8FDF; --cs:rgba(58,143,223,.32)">
-          <div class="glass"><i class="fas fa-tshirt"></i></div>
-          <span class="zh">衣</span>
-          <span class="en">Clothing</span>
-        </div>
+    <div class="category-grid">
+      <div class="category-item">
+        <i class="fas fa-tshirt"></i>
+        <span class="zh">衣</span>
+        <span class="en">Clothing</span>
+      </div>
+      <div class="category-item">
+        <i class="fas fa-utensils"></i>
+        <span class="zh">食</span>
+        <span class="en">Food</span>
+      </div>
+      <div class="category-item">
+        <i class="fas fa-home"></i>
+        <span class="zh">住</span>
+        <span class="en">Housing</span>
+      </div>
+      <div class="category-item">
+        <i class="fas fa-car"></i>
+        <span class="zh">行</span>
+        <span class="en">Transportation</span>
+      </div>
+      <div class="category-item">
+        <i class="fas fa-music"></i>
+        <span class="zh">乐</span>
+        <span class="en">Entertainment</span>
+      </div>
+      <div class="category-item">
+        <i class="fas fa-gamepad"></i>
+        <span class="zh">游</span>
+        <span class="en">Game</span>
+      </div>
+    </div>
 
-        <!-- 食 -->
-        <div class="item" style="--i:1; --c:#E69A3A; --cs:rgba(230,154,58,.32)">
-          <div class="glass"><i class="fas fa-utensils"></i></div>
-          <span class="zh">食</span>
-          <span class="en">Food</span>
-        </div>
-
-        <!-- 住 -->
-        <div class="item" style="--i:2; --c:#3FAE6A; --cs:rgba(63,174,106,.32)">
-          <div class="glass"><i class="fas fa-home"></i></div>
-          <span class="zh">住</span>
-          <span class="en">Housing</span>
-        </div>
-
-        <!-- 行 -->
-        <div class="item" style="--i:3; --c:#6E6EDB; --cs:rgba(110,110,219,.32)">
-          <div class="glass"><i class="fas fa-car"></i></div>
-          <span class="zh">行</span>
-          <span class="en">Transportation</span>
-        </div>
-
-        <!-- 乐 -->
-        <div class="item" style="--i:4; --c:#B06AD9; --cs:rgba(176,106,217,.32)">
-          <div class="glass"><i class="fas fa-music"></i></div>
-          <span class="zh">乐</span>
-          <span class="en">Entertainment</span>
-        </div>
-
-        <!-- 游 -->
-        <div class="item" style="--i:5; --c:#E85A7A; --cs:rgba(232,90,122,.32)">
-          <div class="glass"><i class="fas fa-gamepad"></i></div>
-          <span class="zh">游</span>
-          <span class="en">Game</span>
-        </div>
-      </section>
-
-      <!-- 上线通知 -->
-      <section class="notice">
+    <div class="below-icons">
+      <div class="notice">
         <p class="notice-cn">新网站即将上线，敬请期待。</p>
         <p class="notice-en">The new website is coming soon, stay tuned.</p>
-      </section>
+      </div>
 
-      <!-- 邮箱 -->
       <a class="mail" href="mailto:hci.cn@hotmail.com">
         <i class="fas fa-envelope"></i>
         <span>hci.cn@hotmail.com</span>
       </a>
+    </div>
 
-    </main>
 
-    <footer class="footer">
-      Copyright © HCI · 2027
-    </footer>
+    <div class="footer">
+      <div class="social-icons">
+        <i class="fab fa-weixin" title="微信"></i>
+        <i class="fab fa-weibo" title="微博"></i>
+        <i class="fab fa-tiktok" title="抖音"></i>
+        <i class="fab fa-qq" title="QQ"></i>
+        <i class="fab fa-bilibili" title="哔哩哔哩"></i>
+        <i class="fab fa-instagram" title="Instagram"></i>
+        <i class="fab fa-youtube" title="YouTube"></i>
+        <i class="fab fa-spotify" title="Spotify"></i>
+        <i class="fab fa-soundcloud" title="SoundCloud"></i>
+      </div>
+      <div>Copyright © HCI</div>
+      <div style="margin-top:.4rem;">HCI · Clothing · Food · Housing · Transportation · Entertainment · Game</div>
+    </div>
+
   </div>
 
-  <script>
-    (function(){
-      var root = document.documentElement;
-      var ticking = false;
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.126.0/build/three.module.js" } }
+  </script>
 
-      window.addEventListener('mousemove', function(e){
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function(){
-          var x = (e.clientX / window.innerWidth - 0.5) * 2;
-          var y = (e.clientY / window.innerHeight - 0.5) * 2;
-          root.style.setProperty('--mx', x.toFixed(3));
-          root.style.setProperty('--my', y.toFixed(3));
-          ticking = false;
-        });
-      }, { passive: true });
-    })();
+  <script type="module">
+    import * as THREE from 'three';
+
+    const canvas = document.getElementById('bg-canvas');
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, 0.2, 5.5);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    const particleToggle = document.getElementById('particleToggle');
+
+    let particlesEnabled = false;
+    let currentPalette = null;
+
+    const palettes = [
+      ['#c7c7cc', '#d1d1d6', '#aeaeb2'],
+      ['#d1d1d6', '#e5e5ea', '#c7c7cc'],
+      ['#aeaeb2', '#c7c7cc', '#8e8e93'],
+      ['#d1d1d6', '#aeaeb2', '#9a9aa0'],
+      ['#e5e5ea', '#d1d1d6', '#c7c7cc']
+    ];
+
+    function pickPalette() {
+      return palettes[Math.floor(Math.random() * palettes.length)];
+    }
+
+    let hoverTarget = 0;
+    let hoverEnergy = 0;
+
+    const titleCn = document.getElementById('titleCn');
+    if (titleCn) {
+      titleCn.addEventListener('mouseenter', () => { hoverTarget = 1; });
+      titleCn.addEventListener('mouseleave', () => { hoverTarget = 0; });
+      titleCn.addEventListener('touchstart', () => { hoverTarget = 1; }, { passive: true });
+      titleCn.addEventListener('touchend', () => { hoverTarget = 0; }, { passive: true });
+    }
+
+    function getFrequencyData() {
+      const t = performance.now() * 0.001;
+      const bass   = 0.35 + Math.sin(t * 1.4) * 0.15 + Math.sin(t * 2.7) * 0.08;
+      const mid    = 0.28 + Math.sin(t * 0.9) * 0.12;
+      const treble = 0.25 + Math.sin(t * 3.3) * 0.10;
+      const beat   = Math.pow(Math.max(0, Math.sin(t * 2.2)), 6);
+      return {
+        bass: Math.max(0, Math.min(1, bass)),
+        mid:  Math.max(0, Math.min(1, mid)),
+        treble: Math.max(0, Math.min(1, treble)),
+        beat
+      };
+    }
+
+    function createGlowTexture() {
+      const size = 64;
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      grad.addColorStop(0.00, 'rgba(255,255,255,1)');
+      grad.addColorStop(0.42, 'rgba(255,255,255,0.98)');
+      grad.addColorStop(0.62, 'rgba(255,255,255,0.78)');
+      grad.addColorStop(0.84, 'rgba(255,255,255,0.14)');
+      grad.addColorStop(1.00, 'rgba(255,255,255,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.fill();
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    const glowTexture = createGlowTexture();
+    const flowGroup = new THREE.Group();
+    const allParticles = [];
+    scene.add(flowGroup);
+
+    function createParticles(count, color1, color2, radius, height) {
+      const geo = new THREE.BufferGeometry();
+      const positions = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const basePositions = new Float32Array(count * 3);
+      const velocities = new Float32Array(count * 3);
+
+      for (let i = 0; i < count * 3; i += 3) {
+        const angle = Math.random() * Math.PI * 2;
+        const r = radius * (0.6 + Math.random() * 0.5);
+        const y = (Math.random() - 0.5) * height;
+        positions[i]     = basePositions[i]     = Math.cos(angle) * r;
+        positions[i + 1] = basePositions[i + 1] = y;
+        positions[i + 2] = basePositions[i + 2] = Math.sin(angle) * r;
+
+        velocities[i]     = (Math.random() - 0.5) * 0.02;
+        velocities[i + 1] = (Math.random() - 0.5) * 0.02;
+        velocities[i + 2] = (Math.random() - 0.5) * 0.02;
+
+        const mixColor = new THREE.Color(color1).lerp(new THREE.Color(color2), Math.random());
+        colors[i]     = mixColor.r;
+        colors[i + 1] = mixColor.g;
+        colors[i + 2] = mixColor.b;
+      }
+
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.05,
+        map: glowTexture,
+        alphaMap: glowTexture,
+        alphaTest: 0.02,
+        blending: THREE.NormalBlending,
+        depthWrite: false,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.26,
+        sizeAttenuation: true
+      });
+
+      const points = new THREE.Points(geo, mat);
+      points.userData = { basePositions, velocities, count, radius };
+      allParticles.push(points);
+      return points;
+    }
+
+    function clearParticles() {
+      while (flowGroup.children.length) {
+        const child = flowGroup.children.pop();
+        flowGroup.remove(child);
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) child.material.dispose();
+      }
+      allParticles.length = 0;
+    }
+
+    function rebuildParticles(randomize) {
+      if (!particlesEnabled) return;
+      if (randomize || !currentPalette) {
+        currentPalette = pickPalette();
+      }
+      clearParticles();
+
+      const [c0, c1, c2] = currentPalette;
+
+      const flow1 = createParticles(350, c0, c1, 2.8, 4.5);
+      const flow2 = createParticles(260, c1, c2, 3.2, 5);
+      const flow3 = createParticles(190, c2, c0, 2.5, 4);
+
+      flowGroup.add(flow1);
+      flowGroup.add(flow2);
+      flowGroup.add(flow3);
+    }
+
+    function updateParticleToggleUI() {
+      if (!particleToggle) return;
+      particleToggle.classList.toggle('is-on', particlesEnabled);
+      particleToggle.setAttribute('aria-pressed', particlesEnabled ? 'true' : 'false');
+      particleToggle.title = particlesEnabled ? '粒子效果：开' : '粒子效果：关';
+    }
+
+    if (particleToggle) {
+      particleToggle.addEventListener('click', () => {
+        particlesEnabled = !particlesEnabled;
+        if (particlesEnabled) {
+          currentPalette = pickPalette();
+          rebuildParticles(false);
+          canvas.classList.add('is-on');
+        } else {
+          clearParticles();
+          canvas.classList.remove('is-on');
+        }
+        updateParticleToggleUI();
+      });
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!particlesEnabled) return;
+
+      const t = performance.now() * 0.001;
+
+      hoverEnergy += (hoverTarget - hoverEnergy) * 0.06;
+
+      const raw = getFrequencyData();
+      const idle = 0.10;
+      const energy = idle + hoverEnergy * (1 - idle);
+
+      const b = raw.bass * energy;
+      const m = raw.mid * energy;
+      const tr = raw.treble * energy;
+      const beat = raw.beat * energy;
+
+      allParticles.forEach((particle) => {
+        const positions = particle.geometry.attributes.position.array;
+        const basePositions = particle.userData.basePositions;
+        const velocities = particle.userData.velocities;
+        const count = particle.userData.count;
+
+        for (let i = 0; i < count * 3; i += 3) {
+          const bx = basePositions[i];
+          const by = basePositions[i + 1];
+          const bz = basePositions[i + 2];
+          const dist = Math.sqrt(bx * bx + by * by + bz * bz);
+
+          const beatScale = 1 + beat * (1.5 + Math.random() * 1.5);
+          const bassScale = 1 + b * (dist < 2 ? 2.5 : 1.2);
+
+          const jitterX = tr * 0.28 * Math.sin(t * 20 + i) * Math.random();
+          const jitterY = tr * 0.28 * Math.cos(t * 18 + i) * Math.random();
+          const jitterZ = tr * 0.28 * Math.sin(t * 22 + i) * Math.random();
+
+          const waveX = m * 0.14 * Math.sin(t * 8 + by * 3);
+          const waveY = m * 0.14 * Math.cos(t * 7 + bx * 3);
+          const waveZ = m * 0.14 * Math.sin(t * 9 + bz * 3);
+
+          const scale = beatScale * bassScale;
+
+          positions[i]     = bx * scale + jitterX + waveX + velocities[i] * beat * 20;
+          positions[i + 1] = by * scale + jitterY + waveY + velocities[i + 1] * beat * 20;
+          positions[i + 2] = bz * scale + jitterZ + waveZ + velocities[i + 2] * beat * 20;
+
+          if (beat > 0.5) {
+            velocities[i]     = (Math.random() - 0.5) * 0.05;
+            velocities[i + 1] = (Math.random() - 0.5) * 0.05;
+            velocities[i + 2] = (Math.random() - 0.5) * 0.05;
+          }
+        }
+
+        particle.geometry.attributes.position.needsUpdate = true;
+        particle.material.size = 0.05 * (1 + b * 1.8 + beat * 1.4);
+        particle.material.opacity = 0.18 + b * 0.10 + beat * 0.08;
+      });
+
+      flowGroup.rotation.y += 0.0005 + b * 0.003;
+      flowGroup.rotation.x = Math.sin(t * 0.3) * 0.03 + b * 0.06 + beat * 0.08;
+      flowGroup.rotation.z += 0.0002 + m * 0.002;
+
+      renderer.render(scene, camera);
+    }
+
+    updateParticleToggleUI();
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    document.querySelectorAll('.category-item').forEach(item => {
+      item.addEventListener('click', function () {
+        this.style.transform = 'scale(0.96)';
+        setTimeout(() => { this.style.transform = ''; }, 160);
+      });
+    });
   </script>
 </body>
 </html>
